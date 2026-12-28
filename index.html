@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#081522"><title>双打之外</title>
+<link id="logo" rel="icon" href="data:,">
+<style>
+body{margin:0;background:#081522}
+#entry{font:16px/1.6 system-ui,sans-serif;color:#ffdc94;display:grid;place-content:center;text-align:center;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 140%,#25516a,transparent 70%),#081522}
+#entry h1{font:italic 700 40px KaiTi,STKaiti,serif;margin:0 0 30px;letter-spacing:4px}
+#entry svg{margin:0 auto 18px;width:64px;image-rendering:pixelated}
+#entry p{margin:6px 12px;font-size:15px;color:#b8cfdf}
+#entry progress{width:250px;height:8px;accent-color:#ffcb69;margin:14px auto}
+#entry button{margin:12px auto;padding:8px 24px;color:#0c2335;background:#ffdc94;border:none;border-radius:5px;font:inherit}
+</style></head><body><div id="court"><div id="entry" role="status">
+<svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffdc94" d="M3 15h2v-2h3v2h2v2h2v3h-2v2H5v-2H3z"/><path fill="#e2f6ff" d="M6 10h2V6h2V2h3v2h2v2h2v2h2v2h3v3h-4v2h-4v2h-1v-3l6-3h-3l-5 2h-1l6-6-2-1-5 6H8l3-7h-1l-2 5z"/></svg>
+<h1>双打之外</h1><strong id="status">请使用完整链接打开</strong>
+<progress id="load" max="1" value="0" hidden></progress>
+<p id="hint">请从分享消息中复制完整网址，包含 # 后面的内容。</p>
+<button hidden id="retry">重新加载</button></div></div><script>(async function(){const i=[["630dfaf18e7d07e40e.bin",4194332],["cd087ddda16d901cc9.bin",4194332],["bbf1f45de0f0ab4463.bin",4194332],["1848bdddd11ec5a295.bin",4194332],["d012de03f914685b2f.bin",4194332],["dd25e5cac47b429565.bin",4194332],["1eafd5229bc8e7adc3.bin",4194332],["c42229d76230530cb0.bin",1795676]],n=d=>document.getElementById(d),w=n("status"),f=n("load"),y=n("hint");window.addEventListener("hashchange",()=>location.reload());const g=location.hash.slice(1);if(!/^[a-z0-9_-]{32}$/i.test(g))return;const m=new TextEncoder,p=new TextDecoder,h=new Map;try{w.textContent="正在打开球场",y.textContent="正在核对链接…",f.hidden=!1;const d=await crypto.subtle.importKey("raw",await crypto.subtle.digest("SHA-256",m.encode(g)),"AES-GCM",!1,["decrypt"]),r=i.reduce((e,t)=>e+t[1],0),s=new Uint8Array(r-i.length*28);let v=0,x=1;async function U(e){const[t,b]=i[e];let a;for(let c=0;c<3;c++)try{const o=await fetch("./"+t,{cache:"force-cache",referrerPolicy:"no-referrer"});if(!o.ok)throw Error("HTTP");if(a=new Uint8Array(await o.arrayBuffer()),a.length!==b)throw Error("Size");break}catch(o){if(c===2)throw o;await new Promise(j=>setTimeout(j,600*(c+1)))}const u=await crypto.subtle.decrypt({name:"AES-GCM",iv:a.subarray(0,12),additionalData:m.encode("court-play-v1/"+e)},d,a.subarray(12));s.set(new Uint8Array(u),i.slice(0,e).reduce((c,o)=>c+o[1]-28,0)),v+=b,f.value=v/r,y.textContent="载入人物和场景  "+Math.round(f.value*100)+"%"}await U(0),await Promise.all([1,2,3,4].map(async()=>{for(;x<i.length;)await U(x++)}));const E=new DataView(s.buffer);let C,A;for(let e=0;e<s.length;){const t=E.getUint16(e,!0),b=E.getUint32(e+2,!0);e+=6;const a=p.decode(s.subarray(e,e+t));e+=t;const u=s.subarray(e,e+b);e+=b,a==="game.js"?C=new Blob([u],{type:"text/javascript"}):a==="game.css"?A=p.decode(u):h.set(a,URL.createObjectURL(new Blob([u],{type:a.endsWith(".svg")?"image/svg+xml":a.endsWith(".png")?"image/png":"image/webp"})))}globalThis.__courtArt=e=>h.get(e)||e;const L=document.createElement("style");L.textContent=A.replace(/url\("\.([^"]+)"\)/g,(e,t)=>'url("'+h.get(t)+'")'),document.head.append(L),n("logo").href=h.get("/court-feather.svg");const l=document.createElement("script");l.src=URL.createObjectURL(C),document.title="双打之外 · 单机版",await new Promise((e,t)=>{l.onload=e,l.onerror=t,document.body.append(l)}),URL.revokeObjectURL(l.src)}catch(d){const r=d.name==="OperationError";w.textContent=r?"链接不完整或已失效":"暂时无法打开",y.textContent=r?"请重新复制完整的分享链接。":"请检查网络，或用系统浏览器重新打开。",f.hidden=!0,r||(n("retry").hidden=!1,n("retry").onclick=()=>location.reload())}})();
+</script></body></html>
